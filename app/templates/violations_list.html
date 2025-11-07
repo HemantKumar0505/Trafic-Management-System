@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Violations</h3>
+<p><a href="{{ url_for('routes.violations_add') }}">+ Add Violation</a></p>
+<table>
+  <thead><tr><th>ID</th><th>Type</th><th>Description</th><th>Fine Amount</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+      <tr><td>{{ r.violation_id }}</td><td>{{ r.violation_type }}</td><td>{{ r.description }}</td><td>{{ r.fine_amount }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

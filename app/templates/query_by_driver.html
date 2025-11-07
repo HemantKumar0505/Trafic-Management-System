@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Violations by Driver</h3>
+<form method="get">
+  <label>Driver name (full or partial) <input name="name" value="{{ driver_name|default('') }}"></label>
+  <button type="submit">Search</button>
+</form>
+{% if rows %}
+<table>
+  <thead><tr><th>Name</th><th>Registration</th><th>Violation</th><th>Date</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+      <tr><td>{{ r.name }}</td><td>{{ r.registration_no }}</td><td>{{ r.violation_type }}</td><td>{{ r.date }}</td><td>{{ r.fine_status }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

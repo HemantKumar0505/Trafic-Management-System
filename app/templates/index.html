@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="grid">
+  <div class="card"><h4>Drivers</h4><p>{{ metrics.get('drivers', 0) }}</p></div>
+  <div class="card"><h4>Vehicles</h4><p>{{ metrics.get('vehicles', 0) }}</p></div>
+  <div class="card"><h4>Officers</h4><p>{{ metrics.get('officers', 0) }}</p></div>
+  <div class="card"><h4>Violations</h4><p>{{ metrics.get('violations', 0) }}</p></div>
+  <div class="card"><h4>Challans</h4><p>{{ metrics.get('challans', 0) }}</p></div>
+</div>
+<p>Use the navigation to manage entities and run analysis queries.</p>
+{% endblock %}

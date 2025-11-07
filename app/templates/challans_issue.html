@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Issue Challan</h3>
+<form method="post">
+  <label>Vehicle
+    <select name="vehicle_id" required>
+      {% for v in vehicles %}
+        <option value="{{ v.vehicle_id }}">{{ v.registration_no }} (ID {{ v.vehicle_id }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Officer
+    <select name="officer_id" required>
+      {% for o in officers %}
+        <option value="{{ o.officer_id }}">{{ o.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Violation
+    <select name="violation_id" required>
+      {% for v in violations %}
+        <option value="{{ v.violation_id }}">{{ v.violation_type }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Zone <input name="zone" required></label>
+  <label>Location <input name="location" required></label>
+  <label>Date <input type="date" name="date" required></label>
+  <label>Fine Status
+    <select name="fine_status" required>
+      <option value="UNPAID">UNPAID</option>
+      <option value="PAID">PAID</option>
+    </select>
+  </label>
+  <button type="submit">Issue</button>
+</form>
+{% endblock %}

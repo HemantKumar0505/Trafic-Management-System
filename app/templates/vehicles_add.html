@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Add Vehicle</h3>
+<form method="post">
+  <label>Driver
+    <select name="driver_id" required>
+      {% for d in drivers %}
+        <option value="{{ d.driver_id }}">{{ d.name }} (ID {{ d.driver_id }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Registration No <input name="registration_no" required></label>
+  <label>Model No <input name="model_no" required></label>
+  <label>Vehicle Type <input name="vehicle_type" required placeholder="Car/Bike/Truck"></label>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

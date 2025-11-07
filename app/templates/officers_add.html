@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Add Officer</h3>
+<form method="post">
+  <label>Name <input name="name" required></label>
+  <label>Rank <input name="rank" required></label>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

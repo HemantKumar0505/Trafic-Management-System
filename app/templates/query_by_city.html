@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Vehicles by Driver City</h3>
+<form method="get">
+  <label>City (e.g., Delhi) <input name="city" value="{{ city|default('') }}"></label>
+  <button type="submit">Search</button>
+</form>
+{% if rows %}
+<table>
+  <thead><tr><th>Driver</th><th>Address</th><th>Registration</th><th>Model</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+      <tr><td>{{ r.name }}</td><td>{{ r.address }}</td><td>{{ r.registration_no }}</td><td>{{ r.model_no }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

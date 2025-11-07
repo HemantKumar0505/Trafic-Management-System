@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Challans Between Dates</h3>
+<form method="get">
+  <label>Start <input type="date" name="start" value="{{ start|default('') }}"></label>
+  <label>End <input type="date" name="end" value="{{ end|default('') }}"></label>
+  <button type="submit">Filter</button>
+</form>
+{% if rows %}
+<table>
+  <thead><tr><th>ID</th><th>Driver</th><th>Registration</th><th>Violation</th><th>Date</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+      <tr><td>{{ r.challan_id }}</td><td>{{ r.driver }}</td><td>{{ r.registration_no }}</td><td>{{ r.violation_type }}</td><td>{{ r.date }}</td><td>{{ r.fine_status }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

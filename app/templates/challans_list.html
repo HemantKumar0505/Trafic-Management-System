@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Challans</h3>
+<p><a href="{{ url_for('routes.challans_issue') }}">+ Issue Challan</a></p>
+<table>
+  <thead><tr><th>ID</th><th>Date</th><th>Driver</th><th>Vehicle</th><th>Violation</th><th>Zone</th><th>Location</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r.challan_id }}</td>
+        <td>{{ r.date }}</td>
+        <td>{{ r.driver_name }}</td>
+        <td>{{ r.registration_no }}</td>
+        <td>{{ r.violation_type }}</td>
+        <td>{{ r.zone }}</td>
+        <td>{{ r.location }}</td>
+        <td>{{ r.fine_status }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

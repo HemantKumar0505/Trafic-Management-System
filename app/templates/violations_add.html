@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Add Violation</h3>
+<form method="post">
+  <label>Violation Type <input name="violation_type" required placeholder="Overspeeding, No Helmet, etc."></label>
+  <label>Description <input name="description" required></label>
+  <label>Fine Amount <input type="number" step="0.01" name="fine_amount" required></label>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

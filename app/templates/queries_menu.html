@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Queries</h3>
+<ul>
+  <li><a href="{{ url_for('routes.q_unpaid') }}">Show all unpaid challans</a></li>
+  <li><a href="{{ url_for('routes.q_by_driver') }}">Find all violations by a specific driver</a></li>
+  <li><a href="{{ url_for('routes.q_challans_per_officer') }}">Count challans per officer</a></li>
+  <li><a href="{{ url_for('routes.q_fine_by_type') }}">Total fine collected per violation type (paid only)</a></li>
+  <li><a href="{{ url_for('routes.q_challans_between') }}">Challans between two dates</a></li>
+  <li><a href="{{ url_for('routes.q_vehicles_repeat') }}">Vehicles with > 1 violation</a></li>
+  <li><a href="{{ url_for('routes.q_vehicles_by_city') }}">Vehicles registered by drivers in a city</a></li>
+</ul>
+{% endblock %}

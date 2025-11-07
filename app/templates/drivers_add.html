@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Add Driver</h3>
+<form method="post">
+  <label>Name <input name="name" required></label>
+  <label>Address <input name="address" required></label>
+  <label>Age <input name="age" type="number" min="16" required></label>
+  <label>Phone <input name="phone" required></label>
+  <label>License No. <input name="license_no" required></label>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}
